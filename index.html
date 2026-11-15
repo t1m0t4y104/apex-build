@@ -236,13 +236,25 @@
     .ba { position: relative; border-radius: 12px; overflow: hidden; border: 2px solid var(--ink); aspect-ratio: 16 / 9; background: #fff; user-select: none; box-shadow: 10px 10px 0 var(--ink); }
     .ba-pane { position: absolute; inset: 0; }
     .ba-new { clip-path: inset(0 0 0 var(--pos, 50%)); }
-    .ba-label { position: absolute; bottom: 14px; padding: 5px 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500; letter-spacing: .06em; z-index: 3; border: 1.5px solid var(--ink); }
+    .ba-label { position: absolute; bottom: 14px; padding: 7px 14px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: .9rem; font-weight: 700; letter-spacing: .06em; z-index: 3; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); line-height: 1.2; transition: opacity .25s; pointer-events: none; }
+    .ba-label small { display: block; font-size: .68rem; font-weight: 500; letter-spacing: .02em; text-transform: none; }
+    .ba-legend { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 600; }
+    .ba-legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .ba-legend i { width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--ink); display: inline-block; }
+    .ba-legend .l-old i { background: #fff; }
+    .ba-legend .l-new i { background: var(--orange); }
+    .ba-legend .l-mid { color: var(--muted); font-weight: 500; }
+    .ba-hint { position: absolute; top: 50%; left: var(--pos, 50%); transform: translate(-50%, 34px); z-index: 4; background: var(--ink); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-weight: 600; padding: 6px 11px; border-radius: 6px; white-space: nowrap; pointer-events: none; transition: opacity .3s; }
+    .ba-hint::before { content: ''; position: absolute; top: -6px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--ink); }
+    .ba.touched .ba-hint { opacity: 0; }
     .ba-label.old { left: 14px; background: #fff; color: var(--ink); }
     .ba-label.new { right: 14px; background: var(--orange); color: var(--ink); }
     .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; background: var(--ink); transform: translateX(-50%); z-index: 2; pointer-events: none; }
     .ba-knob { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--orange); color: var(--ink); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; }
     .ba-knob svg { width: 26px; height: 26px; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; }
+    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 4; pointer-events: none; }
+    .ba { cursor: grab; touch-action: pan-y; }
+    .ba.dragging { cursor: grabbing; }
     .old-site { background: #d8d8d8; font-family: "Times New Roman", serif; color: #000; height: 100%; padding: 2.2% 3%; font-size: clamp(8px, 1.3vw, 14px); }
     .old-site .o-head { background: #003399; color: #ffff66; text-align: center; padding: 1.2% 0; font-size: 2.1em; font-weight: bold; border: 3px ridge #999; }
     .old-site .o-marquee { background: #ffffcc; border: 1px solid #999; padding: .5% 1%; margin: 1.5% 0; color: red; font-weight: bold; overflow: hidden; white-space: nowrap; }
@@ -626,10 +638,11 @@
   <section id="before-after">
     <div class="wrap">
       <div class="section-head center" style="text-align:center">
-        <div class="eyebrow">Before &amp; after</div>
+        <div class="eyebrow">Website makeover: before &amp; after</div>
         <h2>Same business. <span class="grad-text">Very different first impression.</span></h2>
-        <p>Drag the slider. Which one would you call?</p>
+        <p>On the left is a typical old contractor website. On the right is the same business after I rebuild it. Drag the orange handle to compare. Which one would you call?</p>
       </div>
+      <div class="ba-legend" aria-hidden="true"><span class="l-old"><i></i>&larr; BEFORE: the old website</span><span class="l-mid">drag to compare</span><span class="l-new">AFTER: rebuilt by Apex Build &rarr;<i></i></span></div>
       <div class="ba reveal" id="ba">
         <div class="ba-pane">
           <div class="old-site">
@@ -666,12 +679,13 @@
             <div class="n-stats"><div><b>24/7</b><span>Emergency line</span></div><div><b>10-YR</b><span>Warranty</span></div><div><b>FREE</b><span>Hail inspections</span></div><div><b>5.0 &starf;</b><span>Google reviews</span></div></div>
           </div>
         </div>
-        <span class="ba-label old">BEFORE</span>
-        <span class="ba-label new">AFTER</span>
+        <span class="ba-label old">BEFORE<small>Old website</small></span>
+        <span class="ba-label new">AFTER<small>New website</small></span>
+        <span class="ba-hint">&larr; Drag me &rarr;</span>
         <div class="ba-handle"><span class="ba-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="m15 7 5 5-5 5"/></svg></span></div>
         <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
       </div>
-      <p class="ba-caption">Example business. Your redesign is built around your real services, photos and reviews.</p>
+      <p class="ba-caption">Ridgeline Roofing is a made-up example business. Your redesign is built around your real services, photos and reviews.</p>
       <div class="speed-cta"><button type="button" id="spOpen" class="sp-open">How does your current site score? Free checkup &rarr;</button></div>
     </div>
   </section>
@@ -903,9 +917,48 @@
   // Before/after slider
   const ba = document.getElementById('ba');
   const range = ba.querySelector('input');
-  const setPos = v => ba.style.setProperty('--pos', v + '%');
-  range.addEventListener('input', e => setPos(e.target.value));
+  const lblOld = ba.querySelector('.ba-label.old'), lblNew = ba.querySelector('.ba-label.new');
+  const setPos = v => {
+    ba.style.setProperty('--pos', v + '%');
+    // Hide a label once its side is mostly covered, so it never sits on the wrong site
+    lblOld.style.opacity = v < 22 ? 0 : 1;
+    lblNew.style.opacity = v > 78 ? 0 : 1;
+  };
+  let demoTimer = null;
+  const stopDemo = () => { clearInterval(demoTimer); demoTimer = null; ba.classList.add('touched'); };
+  range.addEventListener('input', e => { if (demoTimer) stopDemo(); ba.classList.add('touched'); setPos(e.target.value); });
+  // Only dragging moves the slider. A plain click does nothing.
+  let drag = null;
+  ba.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, start: +range.value, moved: false };
+    ba.setPointerCapture(e.pointerId);
+  });
+  ba.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 4) return;
+    if (!drag.moved) { drag.moved = true; stopDemo(); ba.classList.add('dragging'); }
+    const v = Math.max(0, Math.min(100, drag.start + dx / ba.clientWidth * 100));
+    range.value = v; setPos(v);
+  });
+  const endDrag = () => { drag = null; ba.classList.remove('dragging'); };
+  ba.addEventListener('pointerup', endDrag);
+  ba.addEventListener('pointercancel', endDrag);
   setPos(range.value);
+  // When it scrolls into view, sweep the slider once so people see it moves
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const baIO = new IntersectionObserver(ents => {
+      if (!ents[0].isIntersecting) return;
+      baIO.disconnect();
+      const stops = [50, 80, 20, 50]; let i = 0, cur = 50;
+      demoTimer = setInterval(() => {
+        const target = stops[i]; cur += Math.sign(target - cur) * 1;
+        setPos(cur); range.value = cur;
+        if (cur === target) { i++; if (i >= stops.length) { clearInterval(demoTimer); demoTimer = null; } }
+      }, 16);
+    }, { threshold: .6 });
+    setTimeout(() => baIO.observe(ba), 400);
+  }
 
   // Scroll reveal
   const io = new IntersectionObserver(entries => {
