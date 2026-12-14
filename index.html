@@ -482,8 +482,8 @@
     .logo.drawing img { visibility: hidden; }
     .logo.holding { box-shadow: 4px 4px 0 #2f6fd6; transition: box-shadow 1.8s linear; }
 
-    /* Seasonal: Santa hat on the logo corner (Dec 1 to 26) */
-    .santa { display: none; position: absolute; left: -15px; top: -19px; width: 36px; transform: rotate(-24deg); pointer-events: none; z-index: 2; }
+    /* Seasonal: Santa hat centred on the logo's top-left corner (Dec 1 to 26) */
+    .santa { display: none; position: absolute; left: -10.6px; top: -16.8px; width: 32px; transform-origin: 13.6px 19.8px; transform: rotate(-45deg); pointer-events: none; z-index: 2; }
     html.christmas .santa { display: block; }
 
     /* Seasonal: April Fools comic-book mode */
